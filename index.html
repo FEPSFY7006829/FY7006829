@@ -229,15 +229,9 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
     // Get a reference to the button element
     var button = document.getElementById("colorButton");
 
-    // Check if the button was already clicked in a previous session
-    if (localStorage.getItem("buttonVerified") === "true") {
-        button.style.backgroundColor = "#A3B18A";
-    }
-
     // Function to change the button color permanently
     function changeColor() {
         button.style.backgroundColor = "#A3B18A";
-        localStorage.setItem("buttonVerified", "true");
     }
 
     async function getLastUpdatedTime() {
@@ -277,6 +271,10 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
         await getLastUpdatedTime();
         alert("Last modified time has been successfully verified from GitHub API.");
     }
+
+    // Initial load to display the time on page load
+    window.onload = getLastUpdatedTime;
+</script>
 
     // Initial load to display the time on page load
     window.onload = getLastUpdatedTime;
