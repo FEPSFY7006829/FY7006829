@@ -229,10 +229,15 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
     // Get a reference to the button element
     var button = document.getElementById("colorButton");
 
-    // Function to change the button color
-    function changeColor() {
-        // Set the button's background color to #A3B18A
+    // Check if the button was already clicked in a previous session
+    if (localStorage.getItem("buttonVerified") === "true") {
         button.style.backgroundColor = "#A3B18A";
+    }
+
+    // Function to change the button color permanently
+    function changeColor() {
+        button.style.backgroundColor = "#A3B18A";
+        localStorage.setItem("buttonVerified", "true");
     }
 
     async function getLastUpdatedTime() {
