@@ -218,21 +218,16 @@ Livingroofs.org (n.d.) Storm water run off – green infrastructure stemming the
 Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://livingroofs.org/storm-water-run-off/</a> (Accessed: 26 November 2026).
 </pre>
 </p>
-	<!-- Last commit time display -->
+
+<!-- Last commit time display -->
 <div id="last-updated">Loading last update time...</div>
 
-<!-- Verify Button -->
-<button id="colorButton" onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+<!-- Verify Button (Always #A3B18A green) -->
+<button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px; background-color: #A3B18A;">
     Verify Last Modified Time
 </button>
 
 <script>
-    var button = document.getElementById("colorButton");
-
-    function changeColor() {
-        button.style.backgroundColor = "#A3B18A";
-    }
-
     async function getLastUpdatedTime() {
         const username = 'FEPSFY7006829';
         const repo = 'FY7006829';
@@ -262,15 +257,13 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
     }
 
     async function verifyLastUpdatedTime() {
-        changeColor();
         document.getElementById('last-updated').innerText = 'Verifying...';
         await getLastUpdatedTime();
         alert("Last modified time has been successfully verified from GitHub API.");
     }
 
     window.addEventListener('load', getLastUpdatedTime);
-</script>
-
+	
 <p id="totalWordCount">Calculating word count...</p>
 
 <script>
