@@ -218,18 +218,17 @@ Livingroofs.org (n.d.) Storm water run off – green infrastructure stemming the
 Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://livingroofs.org/storm-water-run-off/</a> (Accessed: 26 November 2026).
 </pre>
 </p>
-	
-<!-- Last commit time display -->
+	<!-- Last commit time display -->
 <div id="last-updated">Loading last update time...</div>
+
 <!-- Verify Button -->
 <button id="colorButton" onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
     Verify Last Modified Time
 </button>
+
 <script>
-    // Get a reference to the button element
     var button = document.getElementById("colorButton");
 
-    // Function to change the button color permanently
     function changeColor() {
         button.style.backgroundColor = "#A3B18A";
     }
@@ -237,8 +236,8 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
     async function getLastUpdatedTime() {
         const username = 'FEPSFY7006829';
         const repo = 'FY7006829';
-       
-        const url = `https://github.com{username}/${repo}/commits`;
+        const url = 'https://github.com' + username + '/' + repo + '/commits';
+
         try {
             const response = await fetch(url, {
                 method: 'GET',
@@ -247,14 +246,12 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
                 }
             });
             if (!response.ok) {
-                throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+                throw new Error('Error fetching data: ' + response.status + ' - ' + response.statusText);
             }
             const commits = await response.json();
             if (commits && commits.length > 0) {
                 const lastCommitDate = new Date(commits[0].commit.committer.date);
-               
-                // Displaying the time on load
-                document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+                document.getElementById('last-updated').innerText = 'Last Modified Time: ' + lastCommitDate.toLocaleString();
             } else {
                 document.getElementById('last-updated').innerText = 'No commits found in the repository.';
             }
@@ -264,7 +261,6 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
         }
     }
 
-    // Function to verify the last update time by re-fetching it from the API
     async function verifyLastUpdatedTime() {
         changeColor();
         document.getElementById('last-updated').innerText = 'Verifying...';
@@ -272,12 +268,7 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
         alert("Last modified time has been successfully verified from GitHub API.");
     }
 
-    // Initial load to display the time on page load
-    window.onload = getLastUpdatedTime;
-</script>
-
-    // Initial load to display the time on page load
-    window.onload = getLastUpdatedTime;
+    window.addEventListener('load', getLastUpdatedTime);
 </script>
 
 <p id="totalWordCount">Calculating word count...</p>
