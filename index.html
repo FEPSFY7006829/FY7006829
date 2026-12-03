@@ -189,18 +189,10 @@ flooding in densley urbanised environments.
     // Get a reference to the button element
     var button = document.getElementById("colorButton");
 
-    // Neutral earthy colours
-    var earthyColors = [
-        "#D8C3A5", "#EAE7DC", "#C2B280", "#A3B18A", "#B5A895", "#D4A373", "#CCD5AE", "#E0D7C6"     
-		];
-
     // Function to change the button color
     function changeColor() {
-        // Pick a random earthy colour from the array
-        var randomIndex = Math.floor(Math.random() * earthyColors.length);
-        var randomColor = earthyColors[randomIndex];
-        // Set the button's background color to the chosen earthy color
-        button.style.backgroundColor = randomColor;
+        // Set the button's background color to #A3B18A
+        button.style.backgroundColor = "#A3B18A";
     }
 
     async function getLastUpdatedTime() {
