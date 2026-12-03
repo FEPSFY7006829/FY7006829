@@ -239,7 +239,7 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
         const username = 'FEPSFY7006829';
         const repo = 'FY7006829';
        
-        const url = `https://api.github.com/repos{username}/${repo}/commits`;
+        const url = `https://github.com{username}/${repo}/commits`;
         try {
             const response = await fetch(url, {
                 method: 'GET',
@@ -276,7 +276,6 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
     // Initial load to display the time on page load
     window.onload = getLastUpdatedTime;
 </script>
-
 
 <p id="totalWordCount">Calculating word count...</p>
 
