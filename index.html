@@ -179,28 +179,35 @@ flooding in densley urbanised environments.
 
 <h3 id-"References">References</h3>
    
- <!-- Last commit time display -->
+<!-- Last commit time display -->
 <div id="last-updated">Loading last update time...</div>
 <!-- Verify Button -->
 <button id="colorButton" onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
     Verify Last Modified Time
 </button>
 <script>
-	// Get a reference to the button element
-var button = document.getElementById("colorButton");
-	
-// Function to change the button color
-function changeColor() {
-// Generate a random color (hexadecimal)
-var randomColor = "#" + Math.floor(Math.random()*16777215).toString(16);
-// Set the button's background color to the random color
-button.style.backgroundColor = randomColor;
-}
+    // Get a reference to the button element
+    var button = document.getElementById("colorButton");
+
+    // Neutral earthy colours
+    var earthyColors = [
+        "#D8C3A5", "#EAE7DC", "#C2B280", "#A3B18A", "#B5A895", "#D4A373", "#CCD5AE", "#E0D7C6"     
+		];
+
+    // Function to change the button color
+    function changeColor() {
+        // Pick a random earthy colour from the array
+        var randomIndex = Math.floor(Math.random() * earthyColors.length);
+        var randomColor = earthyColors[randomIndex];
+        // Set the button's background color to the chosen earthy color
+        button.style.backgroundColor = randomColor;
+    }
+
     async function getLastUpdatedTime() {
         const username = 'FEPSFY7006829';
         const repo = 'FY7006829';
        
-        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+        const url = `https://github.com{username}/${repo}/commits`;
         try {
             const response = await fetch(url, {
                 method: 'GET',
@@ -225,13 +232,15 @@ button.style.backgroundColor = randomColor;
             document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
         }
     }
+
     // Function to verify the last update time by re-fetching it from the API
     async function verifyLastUpdatedTime() {
-		changeColor();
+        changeColor();
         document.getElementById('last-updated').innerText = 'Verifying...';
         await getLastUpdatedTime();
         alert("Last modified time has been successfully verified from GitHub API.");
     }
+
     // Initial load to display the time on page load
     window.onload = getLastUpdatedTime;
 </script>
