@@ -219,18 +219,16 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
 	
 <!-- Last commit time display -->
 <div id="last-updated">Loading last update time...</div>
-
-<!-- Verify Button (Always #A3B18A green) -->
+<!-- Verify Button -->
 <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px; background-color: #A3B18A;">
     Verify Last Modified Time
 </button>
-
 <script>
     async function getLastUpdatedTime() {
         const username = 'FEPSFY7006829';
         const repo = 'FY7006829';
-        const url = 'https://github.com' + username + '/' + repo + '/commits';
-
+       
+        const url = `https://api.github.com/repos/${username}/${repo}/commits`;
         try {
             const response = await fetch(url, {
                 method: 'GET',
@@ -239,12 +237,14 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
                 }
             });
             if (!response.ok) {
-                throw new Error('Error fetching data: ' + response.status + ' - ' + response.statusText);
+                throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
             }
             const commits = await response.json();
             if (commits && commits.length > 0) {
                 const lastCommitDate = new Date(commits[0].commit.committer.date);
-                document.getElementById('last-updated').innerText = 'Last Modified Time: ' + lastCommitDate.toLocaleString();
+               
+                // Displaying the time on load
+                document.getElementById('last-updated').innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
             } else {
                 document.getElementById('last-updated').innerText = 'No commits found in the repository.';
             }
@@ -253,14 +253,14 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
             document.getElementById('last-updated').innerText = 'Error fetching update time. Please check the repository details.';
         }
     }
-
+    // Function to verify the last update time by re-fetching it from the API
     async function verifyLastUpdatedTime() {
         document.getElementById('last-updated').innerText = 'Verifying...';
         await getLastUpdatedTime();
         alert("Last modified time has been successfully verified from GitHub API.");
     }
-
-    window.addEventListener('load', getLastUpdatedTime);
+    // Initial load to display the time on page load
+    window.onload = getLastUpdatedTime;
 </script>
 	
 <p id="totalWordCount">Calculating word count...</p>
