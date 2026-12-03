@@ -239,7 +239,7 @@ Available at: <a href="https://livingroofs.org/storm-water-run-off/">https://liv
         const username = 'FEPSFY7006829';
         const repo = 'FY7006829';
        
-        const url = `https://github.com{username}/${repo}/commits`;
+        const url = `https://api.github.com/repos{username}/${repo}/commits`;
         try {
             const response = await fetch(url, {
                 method: 'GET',
